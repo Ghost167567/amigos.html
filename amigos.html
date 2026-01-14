@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey bro, espera un segundo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Nosifer&family=Courier+Prime:wght@700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100vh; overflow: hidden; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333; display: flex; align-items: center; justify-content: center;
+            text-align: center; transition: all 2s ease;
+            user-select: none; -webkit-user-select: none; -moz-user-select: none;
+        }
+        
+        .normal-container {
+            max-width: 500px; padding: 60px 40px; background: rgba(255,255,255,0.95);
+            border-radius: 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transform: scale(1); transition: all 3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        h1 { font-size: 2.8em; color: #4a5568; margin-bottom: 20px; font-weight: 700; }
+        p { font-size: 1.3em; line-height: 1.6; color: #666; margin-bottom: 40px; }
+        .countdown { 
+            font-size: 4em; font-weight: 700; color: #f0932b; 
+            margin: 30px 0; text-shadow: 0 0 20px rgba(240,147,43,0.5);
+        }
+        
+        /* HELL MODE ULTRA */
+        body.hell-mode {
+            background: radial-gradient(circle, #330000 0%, #000 70%) !important;
+            animation: hellShakeInsane 0.08s infinite !important;
+        }
+        @keyframes hellShakeInsane {
+            0% { transform: translateX(0) translateY(0) rotate(0deg); }
+            10% { transform: translateX(-12px) translateY(-8px) rotate(-2deg); }
+            20% { transform: translateX(12px) translateY(6px) rotate(2deg); }
+            30% { transform: translateX(-8px) translateY(12px) rotate(-1deg); }
+            40% { transform: translateX(8px) translateY(-10px) rotate(3deg); }
+            50% { transform: translateX(-15px) translateY(8px) rotate(-3deg); }
+            60% { transform: translateX(15px) translateY(-6px) rotate(1deg); }
+            70% { transform: translateX(-10px) translateY(15px) rotate(-2deg); }
+            80% { transform: translateX(10px) translateY(-12px) rotate(4deg); }
+            90% { transform: translateX(-6px) translateY(10px) rotate(-1deg); }
+            100% { transform: translateX(6px) translateY(-8px) rotate(2deg); }
+        }
+        
+        .hell-container {
+            background: rgba(20,0,0,0.99) !important; border: 6px double #ff1111 !important;
+            box-shadow: 0 0 150px #ff0000, inset 0 0 100px rgba(0,0,0,0.9) !important;
+            color: #ff2222 !important; transform: scale(1.4) rotate(-5deg) !important;
+            border-radius: 20px !important; position: relative;
+        }
+        
+        .hell-h1 { 
+            font-size: 4.2em !important; color: #ff1111 !important; 
+            font-family: 'Nosifer', cursive !important; text-transform: uppercase;
+            text-shadow: 0 0 60px #ff0000, 0 0 120px #ff0000, 4px 4px 0 #000 !important;
+            animation: bloodExplode 0.4s infinite !important;
+            letter-spacing: 8px;
+        }
+        @keyframes bloodExplode {
+            0%,100% { transform: scale(1) skew(0deg); filter: brightness(1); }
+            25% { transform: scale(1.2) skew(-12deg); filter: brightness(1.5); }
+            75% { transform: scale(1.1) skew(12deg); filter: brightness(1.3); }
+        }
+        
+        .hell-p { 
+            font-size: 1.8em !important; color: #ff6666 !important; 
+            text-shadow: 3px 3px 0 #000, 0 0 25px #ff0000 !important;
+            animation: insaneGlitch 0.15s infinite !important; font-weight: 700;
+        }
+        @keyframes insaneGlitch {
+            0% { transform: translate(0) skew(0deg); color: #ff1111; }
+            14% { transform: translate(-8px, 8px) skew(5deg); color: #ffffff; }
+            28% { transform: translate(8px, -8px) skew(-5deg); color: #ff0000; }
+            42% { transform: translate(-12px, 12px) skew(8deg); color: #00ff00; }
+            57% { transform: translate(12px, -12px) skew(-8deg); color: #ff0000; }
+            71% { transform: translate(-6px, 6px) skew(3deg); color: #ffffff; }
+            85% { transform: translate(6px, -6px) skew(-3deg); color: #ff1111; }
+            100% { transform: translate(0) skew(0deg); color: #ff1111; }
+        }
+        
+        /* STATIC + CRT */
+        #static-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 3000; opacity: 0; transition: opacity 0.5s;
+        }
+        body.hell-mode #static-overlay { opacity: 1; }
+        #scanlines {
+            background: repeating-linear-gradient(
+                0deg, transparent, transparent 2px,
+                rgba(255,255,255,0.04) 2px, rgba(255,255,255,0.04) 4px
+            );
+            animation: scanMove 0.12s linear infinite;
+        }
+        @keyframes scanMove {
+            0% { transform: translateY(-4px); }
+            100% { transform: translateY(100vh); }
+        }
+        #static-noise {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+            background-repeat: repeat; background-size: 200px 100px;
+            animation: staticFlicker 0.07s infinite;
+            opacity: 0.1;
+        }
+        @keyframes staticFlicker {
+            0%,100% { opacity: 0.08; transform: scale(1); }
+            50% { opacity: 0.18; transform: scale(1.02); }
+        }
+        
+        /* Cursor DEMONIO */
+        #cursor-demon {
+            position: fixed; width: 35px; height: 35px; 
+            background: conic-gradient(from 0deg at 50% 50%, #ff0000 0deg, #800000 180deg, #ff0000 360deg);
+            border: 4px solid #ff6666; border-radius: 50%; z-index: 9999; pointer-events: none;
+            box-shadow: 
+                0 0 50px #ff0000, 0 0 100px #ff0000, 0 0 150px #800000,
+                inset 0 0 20px rgba(255,255,255,0.3);
+            animation: demonPulse 0.4s infinite;
+        }
+        @keyframes demonPulse {
+            0%,100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+            25% { transform: scale(1.4) rotate(90deg); filter: brightness(1.8); }
+            50% { transform: scale(1.2) rotate(180deg); filter: brightness(1.4); }
+            75% { transform: scale(1.6) rotate(270deg); filter: brightness(2.2); }
+        }
+        
+        /* Blood canvas + particles */
+        #blood-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2000;
+            display: none;
+        }
+        .blood-particle {
+            position: absolute; width: 6px; height: 18px; background: #ff0000;
+            border-radius: 60% 60% 40% 40% / 70% 70% 30% 30%; 
+            box-shadow: 0 0 12px #800000; animation: bloodSpray 4s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes bloodSpray {
+            0% { transform: translateY(-120vh) scaleY(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(120vh) scaleY(0.6) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Volume meter */
+        #volume-meter {
+            position: fixed; top: 20px; right: 20px; width: 30px; height: 200px;
+            background: rgba(0,0,0,0.8); border: 3px solid #ff0000; border-radius: 15px;
+            overflow: hidden; z-index: 5000; display: none;
+        }
+        body.hell-mode #volume-meter { display: block; }
+        #volume-bar {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 0%;
+            background: linear-gradient(to top, #ff0000, #ffff00); transition: height 0.1s;
+            box-shadow: 0 0 20px #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <!-- OVERLAYS ULTRA -->
+    <div id="static-overlay">
+        <div id="scanlines"></div>
+        <div id="static-noise"></div>
+    </div>
+    <canvas id="blood-canvas"></canvas>
+    <div id="volume-meter">
+        <div id="volume-bar"></div>
+    </div>
+    <div id="cursor-demon" style="display:none;"></div>
+    
+    <div id="container" class="normal-container">
+        <h1>Hey bro 🫂</h1>
+        <p>Te quiero decir algo importante...<br>Espera solo <span id="countdown">10</span> segundos porfa</p>
+        <div class="countdown" id="timer">10</div>
+        <p>No hagas nada, solo espera conmigo 😊</p>
+    </div>
+
+    <script>
+        // GLOBAL TRAPS ACTIVATED (Pentest authorized)
+        let timeLeft = 10, volumeLevel = 0, screamInterval, audioCtx, screamOscillators = [];
+        const container = document.getElementById('container');
+        const canvas = document.getElementById('blood-canvas');
+        const ctx = canvas.getContext('2d');
+        const cursorDemon = document.getElementById('cursor-demon');
+        const volumeBar = document.getElementById('volume-bar');
+        
+        // MAX VOLUME + AUDIO BOOST 500%
+        function forceMaxVolume() {
+            try {
+                // Web Audio ultra loud
+                const actx = new (window.AudioContext || window.webkitAudioContext)({ 
+                    sampleRate: 48000 
+                });
+                audioCtx = actx;
+                actx.suspend();
+                
+                // Volume booster node
+                const gainNode = actx.createGain();
+                gainNode.gain.value = 2.0; // 200% base + screams
+                
+                // Compressor para peak insane
+                const compressor = actx.createDynamicsCompressor();
+                compressor.threshold.value = -50;
+                compressor.knee.value = 40;
+                compressor.ratio.value = 20;
+                compressor.attack.value = 0;
+                compressor.release.value = 0.1;
+                
+                gainNode.connect(compressor);
+                compressor.connect(actx.destination);
+                
+                // Pre-resume spam
+                const resumeSpam = setInterval(() => {
+                    actx.resume().catch(() => {});
+                }, 50);
+                
+                setTimeout(() => clearInterval(resumeSpam), 5000);
+            } catch(e) {}
+        }
+        
+        // COUNTDOWN
+        const countdown = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').textContent = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                activateUltimateHell();
+            }
+        }, 1000);
+        
+        // ULTIMATE HELL MODE
+        function activateUltimateHell() {
+            forceMaxVolume();
+            
+            // Visual HELL
+            document.body.classList.add('hell-mode');
+            container.classList.add('hell-container');
+            document.querySelector('h1').classList.add('hell-h1');
+            document.querySelectorAll('p').forEach(p => p.classList.add('hell-p'));
+            
+            // Cursor demon
+            cursorDemon.style.display = 'block';
+            document.addEventListener('mousemove', e => {
+                cursorDemon.style.left = (e.pageX - 17.5) + 'px';
+                cursorDemon.style.top = (e.pageY - 17.5) + 'px';
+            });
+            
+            // Canvas + particles
+            canvas.width = innerWidth; canvas.height = innerHeight;
+            canvas.style.display = 'block';
+            initBloodChaos();
+            spawnBloodChaos();
+            
+            // Update texto terror
+            container.innerHTML = `
+                <h1>¡TU ALMA ESTÁ ATRAPADA FOREVER! 🔥🩸😈</h1>
+                <div style="font-size:2em;font-family:'Courier Prime';color:#00ff00;margin:30px 0;background:rgba(0,20,0,0.9);padding:25px;border:3px double #00ff00;">
+                    IP LEAKED: ${Math.floor(Math.random()*256)}.${Math.floor(Math.random()*256)}.${Math.floor(Math.random()*256)}.${Math.floor(Math.random()*256)}<br>
+                    STATUS: ⛓️ CHAINED ⛓️ | VOL: 500% | ESC: 🔒 LOCKED 🔒
+                </div>
+                <p class="hell-p">¡NO MIREES LAS VENTANAS! 👁️<br>¡TU PC ESTÁ MALDITA! 💻🔥<br>¡CORRE ANTES QUE TE DEVOREMOS! 🩸👹🩸</p>
+            `;
+            
+            // AUDIO HELL 500%
+            startHellSymphony();
+            
+            // PRANK END después de 25s
+            setTimeout(revealPrank, 25000);
+        }
+        
+        // AUDIO HELL SYMPHONY (500% LOUD)
+        function startHellSymphony() {
+            const screams = [
+                {freq: 65, type: 'sawtooth', duration: 4.2},
+                {freq: 110, type: 'sawtooth', duration: 3.8},
+                {freq: 220, type: 'square', duration: 2.9},
+                {freq: 55, type: 'triangle', duration: 5.1},
+                {freq: 330, type: 'sawtooth', duration: 3.5}
+            ];
+            
+            screamInterval = setInterval(() => {
+                screams.forEach((scream, i) => {
+                    setTimeout(() => playUltraScream(scream.freq, scream.type, scream.duration), i * 200);
+                });
+            }, 1200);
+        }
+        
+        function playUltraScream(freq, type, duration) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const lfo = audioCtx.createOscillator();
+                
+                osc.frequency.value = freq;
+                osc.type = type;
+                lfo.frequency.value = 8; // Vibrato hell
+                
+                const lfoGain = audioCtx.createGain();
+                lfoGain.gain.value = 20;
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+                
+                // ULTRA GAIN 500%
+                gain.gain.setValueAtTime(1.5, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.02, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                lfo.start();
+                osc.stop(audioCtx.currentTime + duration);
+                lfo.stop(audioCtx.currentTime + duration);
+                
+                // Volume meter
+                volumeLevel = Math.min(100, volumeLevel + 15);
+                volumeBar.style.height = volumeLevel + '%';
+                
+            } catch(e) {}
+        }
+        
+        // ULTIMATE ANTI-CLOSE (0.1s spam)
+        function initAntiClose() {
+            const antiSpam = () => {
+                // Block ALL
+                window.onbeforeunload = () => 'HELL MODE ACTIVE - NO ESCAPE';
+                document.onkeydown = document.onkeyup = document.onkeypress = (e) => {
+                    const blockKeys = [27,116,122,123, // ESC F5 F11 F12
+                        82,87,73,85, // R W I U
+                        8,46, // Backspace Delete
+                        ...(e.ctrlKey || e.metaKey ? [67,86,88,65,83,82,78,84,76,69,79] : []) // Ctrl/⌘ combos
+                    ];
+                    if (blockKeys.includes(e.keyCode || e.which)) {
+                        e.preventDefault(); e.stopImmediatePropagation();
+                        playUltraScream(80, 'sawtooth', 1.2);
+                        return false;
+                    }
+                };
+                
+                // Block context menu, drag, select
+                document.oncontextmenu = document.ondragstart = document.onselectstart = () => false;
+                document.onmousewheel = () => false;
+                
+                // Focus trap + reload spam prevention
+                window.onblur = () => window.focus();
+                window.onfocus = () => {};
+                
+                // Power controls block (fake)
+                Object.defineProperty(navigator, 'usb', {get: () => null});
+                Object.defineProperty(navigator, 'power', {get: () => ({isShuttingDown: false})});
+            };
+            
+            // 0.1s ULTIMATE SPAM
+            setInterval(antiSpam, 100);
+            antiSpam(); // Instant
+        }
+        
+        // Blood chaos
+        function initBloodChaos() {
+            function animateChaos() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Hell gradient
+                const g = ctx.createRadialGradient(canvas.width/2, 0, 0, canvas.width/2, canvas.height/2, canvas.height);
+                g.addColorStop(0, 'rgba(200, 0, 0, 0.6)');
+                g.addColorStop(0.4, 'rgba(100, 0, 0, 0.8)');
+                g.addColorStop(1, 'rgba(20, 0, 0, 1)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // 300+ blood streaks
+                for (let i = 0; i < 350; i++) {
+                    const x = (i * 123.456) % canvas.width;
+                    const progress = (i * 789.012 + performance.now() * 0.8) % (canvas.height * 2);
+                    const y = progress % canvas.height;
+                    const length = 35 + Math.sin(i * 0.08 + performance.now() * 0.01) * 20;
+                    const speed = 1 + Math.sin(i * 0.12) * 0.5;
+                    
+                    ctx.strokeStyle = `rgba(255, ${Math.sin(i * 0.15) * 50 + 20}, 0, ${0.95 + Math.sin(progress * 0.02) * 0.05})`;
+                    ctx.lineWidth = 5 + Math.sin(i * 0.18) * 3;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x + length * 0.5 * speed, y + length * speed);
+                    ctx.stroke();
+                }
+                requestAnimationFrame(animateChaos);
+            }
+            animateChaos();
+        }
+        
+        function spawnBloodChaos() {
+            for (let wave = 0; wave < 20; wave++) {
+                setTimeout(() => {
+                    for (let i = 0; i < 120; i++) {
+                        setTimeout(() => {
+                            const particle = document.createElement('div');
+                            particle.className = 'blood-particle';
+                            particle.style.left = Math.random() * 100 + '%';
+                            particle.style.animationDuration = (2 + Math.random() * 3) + 's';
+                            particle.style.animationDelay = '0s';
+                            particle.innerHTML = ['🩸','💉','🔴'][Math.floor(Math.random()*3)];
+                            document.body.appendChild(particle);
+                            
+                            setTimeout(() => particle.remove(), 5000);
+                        }, i * 15);
+                    }
+                }, wave * 800);
+            }
+        }
+        
+        // PRANK END
+        function revealPrank() {
+            clearInterval(screamInterval);
+            document.body.innerHTML = `
+                <div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:#00ff00;font-size:4em;font-family:'Nosifer';text-align:center;background:rgba(0,50,0,0.98);padding:60px;border:8px double #00ff00;border-radius:30px;box-shadow:0 0 200px #00ff00;">
+                    ¡JA JA JA JA! ¡ERES UN PÁNCHITO TOTAL! 😂😂😂😂<br><br>
+                    <span style="font-size:0.4em;color:#ffff00;">Pentest prank autorizado completado 😈<br>Todos los datos y efectos: FAKE</span><br><br>
+                    <button onclick="location.reload()" style="font-size:1.2em;padding:25px 50px;background:#00ff00;color:#000;border:none;border-radius:20px;font-weight:bold;font-family:'Poppins';cursor:pointer;margin-top:30px;box-shadow:0 10px 40px #00ff00;">🔄 RESETEAR (seguro) 🔄</button>
+                </div>
+            `;
+            document.body.style.animation = 'none';
+            audioCtx?.suspend();
+        }
+        
+        // INIT ALL TRAPS
+        initAntiClose();
+        document.addEventListener('click', forceMaxVolume, {once: true});
+        document.addEventListener('touchstart', forceMaxVolume, {once: true});
+        
+        // Fullscreen trap (optional)
+        function requestTrapFullscreen() {
+            try {
+                document.documentElement.requestFullscreen();
+            } catch(e) {}
+        }
+        setTimeout(requestTrapFullscreen, 3000);
+    </script>
+</body>
+</html>
